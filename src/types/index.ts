@@ -2,7 +2,7 @@ export type ModuleId = 'M1' | 'M2' | 'M3' | 'M4' | 'M5' | 'M6';
 
 export type ExamId = 'E1' | 'E2' | 'E3' | 'E4' | 'E5';
 
-export type AppView = 'landing' | 'reviewer' | 'exams' | 'cheatsheet' | 'runner' | 'results';
+export type AppView = 'reviewer' | 'exams' | 'cheatsheet' | 'runner' | 'results';
 
 export interface DataTable {
   headers: string[];

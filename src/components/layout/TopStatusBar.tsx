@@ -19,7 +19,7 @@ export function TopStatusBar({
       <div className="flex flex-wrap items-center gap-2.5">
         <button
           type="button"
-          onClick={() => onNavigate('landing')}
+          onClick={() => onNavigate('reviewer')}
           className="text-sm font-semibold tracking-tight text-neutral-900 dark:text-neutral-100 cursor-pointer hover:opacity-80"
         >
           QuantiTrack

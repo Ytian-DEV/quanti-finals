@@ -1,4 +1,4 @@
-import { BookOpen, ClipboardCheck, Compass, Moon, Sliders, Sun } from 'lucide-react';
+import { BookOpen, ClipboardCheck, Moon, Sliders, Sun } from 'lucide-react';
 import { AppView } from '../../types';
 
 interface FloatingDockProps {
@@ -16,8 +16,7 @@ export function FloatingDock({
 }: FloatingDockProps) {
   const isExamActive = currentView === 'exams' || currentView === 'runner' || currentView === 'results';
 
-  const navItems: { id: AppView; label: string; icon: typeof Compass; active: boolean }[] = [
-    { id: 'landing', label: 'Overview', icon: Compass, active: currentView === 'landing' },
+  const navItems: { id: AppView; label: string; icon: typeof BookOpen; active: boolean }[] = [
     { id: 'reviewer', label: 'Reviewer', icon: BookOpen, active: currentView === 'reviewer' },
     { id: 'exams', label: 'Mock Exams', icon: ClipboardCheck, active: isExamActive },
     { id: 'cheatsheet', label: 'Cheatsheet & Selector', icon: Sliders, active: currentView === 'cheatsheet' },

@@ -3,7 +3,6 @@ import { CheatsheetView } from './components/cheatsheet/CheatsheetView';
 import { ExamResults } from './components/exams/ExamResults';
 import { ExamRunner } from './components/exams/ExamRunner';
 import { ExamsDashboard } from './components/exams/ExamsDashboard';
-import { LandingView } from './components/landing/LandingView';
 import { FloatingDock } from './components/layout/FloatingDock';
 import { TopStatusBar } from './components/layout/TopStatusBar';
 import { ReviewerView } from './components/reviewer/ReviewerView';
@@ -14,7 +13,7 @@ import { gradeExam } from './utils/grading';
 
 export function App() {
   const [theme, setTheme] = useLocalStorage<'light' | 'dark'>('qt_theme', 'light');
-  const [view, setView] = useState<AppView>('landing');
+  const [view, setView] = useState<AppView>('reviewer');
   const [activeModuleId, setActiveModuleId] = useState<ModuleId>('M1');
   const [activeExamId, setActiveExamId] = useState<ExamId>('E1');
 
@@ -42,12 +41,6 @@ export function App() {
 
   const toggleTheme = () => {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
-  };
-
-  const handleOpenModule = (moduleId: ModuleId) => {
-    setActiveModuleId(moduleId);
-    setView('reviewer');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleToggleReviewed = (moduleId: ModuleId) => {
@@ -120,22 +113,6 @@ export function App() {
             completedAttempts.length
         )
       : null;
-
-  if (view === 'landing') {
-    return (
-      <LandingView
-        reviewedModules={reviewedModules}
-        attempts={attempts}
-        theme={theme}
-        onToggleTheme={toggleTheme}
-        onNavigate={(nextView) => {
-          setView(nextView);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }}
-        onOpenModule={handleOpenModule}
-      />
-    );
-  }
 
   const activeExam = getExamById(activeExamId) ?? ALL_EXAMS[0];
   const activeAttempt = attempts[activeExam.id];
